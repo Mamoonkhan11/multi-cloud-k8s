@@ -65,5 +65,5 @@ output "service_account" {
 
 output "configure_kubectl" {
   description = "Command to configure kubectl for this GKE cluster."
-  value       = "gcloud container clusters get-credentials ${module.gke.name} --region ${var.gcp_region} --project ${var.project_id}"
+  value       = "gcloud container clusters get-credentials ${module.gke.name} --location ${module.gke.location} --project ${var.project_id}"
 }

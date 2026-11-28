@@ -1,4 +1,5 @@
 data "google_compute_zones" "available" {
+  count   = length(var.zones) == 0 ? 1 : 0
   project = var.project_id
   region  = var.gcp_region
   status  = "UP"
@@ -6,9 +7,9 @@ data "google_compute_zones" "available" {
 
 locals {
   zones = length(var.zones) > 0 ? var.zones : slice(
-    data.google_compute_zones.available.names,
+    data.google_compute_zones.available[0].names,
     0,
-    min(3, length(data.google_compute_zones.available.names))
+    min(3, length(data.google_compute_zones.available[0].names))
   )
 
   vpc_name            = coalesce(var.vpc_name, "${var.cluster_name}-vpc")

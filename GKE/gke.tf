@@ -25,6 +25,7 @@ module "gke" {
   network_policy             = var.network_policy
 
   remove_default_node_pool = var.remove_default_node_pool
+  deletion_protection      = var.deletion_protection
   node_pools               = var.node_pools
   node_pools_oauth_scopes  = var.node_pools_oauth_scopes
   node_pools_labels        = var.node_pools_labels
