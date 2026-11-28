@@ -33,3 +33,10 @@ module "vpc" {
 
   tags = local.common_tags
 }
+
+check "nat_gateway_mode" {
+  assert {
+    condition     = !(var.single_nat_gateway && var.one_nat_gateway_per_az)
+    error_message = "single_nat_gateway and one_nat_gateway_per_az should not both be true."
+  }
+}

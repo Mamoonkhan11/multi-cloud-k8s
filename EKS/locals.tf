@@ -1,4 +1,5 @@
 data "aws_availability_zones" "available" {
+  count = length(var.availability_zones) == 0 ? 1 : 0
   state = "available"
 
   filter {
@@ -9,9 +10,9 @@ data "aws_availability_zones" "available" {
 
 locals {
   azs = length(var.availability_zones) > 0 ? var.availability_zones : slice(
-    data.aws_availability_zones.available.names,
+    data.aws_availability_zones.available[0].names,
     0,
-    min(length(var.private_subnets), length(data.aws_availability_zones.available.names))
+    min(length(var.private_subnets), length(data.aws_availability_zones.available[0].names))
   )
 
   vpc_name = coalesce(var.vpc_name, "${var.cluster_name}-vpc")
