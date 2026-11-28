@@ -1,5 +1,4 @@
-# Terraform-Kube
-
+# Multi-Cloud-K8s
 Infrastructure as Code (IaC) configurations for provisioning managed Kubernetes clusters and their underlying VPC networking on AWS (**EKS**) and Google Cloud (**GKE**) using official Terraform Registry modules.
 
 ## Repository Structure
@@ -13,7 +12,6 @@ Infrastructure as Code (IaC) configurations for provisioning managed Kubernetes 
 │   ├── eks.tf
 │   ├── locals.tf
 │   ├── outputs.tf
-│   ├── terraform.tfvars.example
 │   ├── variables.tf
 │   ├── versions.tf
 │   └── vpc.tf
@@ -22,7 +20,6 @@ Infrastructure as Code (IaC) configurations for provisioning managed Kubernetes 
     ├── gke.tf
     ├── locals.tf
     ├── outputs.tf
-    ├── terraform.tfvars.example
     ├── variables.tf
     ├── versions.tf
     └── vpc.tf
